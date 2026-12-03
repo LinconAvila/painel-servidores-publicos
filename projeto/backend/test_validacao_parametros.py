@@ -20,6 +20,7 @@ class ValidacaoParametrosTests(unittest.TestCase):
     TOTAL = 25  # 25 servidores de SP, "Analista", no INSS
 
     def setUp(self):
+        app.fetch_distinct_values.cache_clear()
         fd, self.db_path = tempfile.mkstemp(prefix="servidores_valida_", suffix=".db")
         os.close(fd)
         self.original_database_url = os.environ.get("DATABASE_URL")
@@ -43,6 +44,7 @@ class ValidacaoParametrosTests(unittest.TestCase):
         self.client = app.app.test_client()
 
     def tearDown(self):
+        app.fetch_distinct_values.cache_clear()
         if self.original_database_url is None:
             os.environ.pop("DATABASE_URL", None)
         else:
