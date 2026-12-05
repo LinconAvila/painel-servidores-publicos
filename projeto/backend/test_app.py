@@ -14,6 +14,7 @@ app.limiter.enabled = False
 
 class ServidoresSearchEndpointTests(unittest.TestCase):
     def setUp(self):
+        app.fetch_distinct_values.cache_clear()
         fd, db_path = tempfile.mkstemp(prefix="servidores_", suffix=".db")
         os.close(fd)
         self.db_path = db_path
@@ -42,6 +43,7 @@ class ServidoresSearchEndpointTests(unittest.TestCase):
         self.client = app.app.test_client()
 
     def tearDown(self):
+        app.fetch_distinct_values.cache_clear()
         if self.original_database_url is None:
             os.environ.pop("DATABASE_URL", None)
         else:
@@ -369,6 +371,7 @@ class SimilarEndpointTests(unittest.TestCase):
     )
 
     def setUp(self):
+        app.fetch_distinct_values.cache_clear()
         fd, self.db_path = tempfile.mkstemp(prefix="servidores_similar_", suffix=".db")
         os.close(fd)
         self.original_database_url = os.environ.get("DATABASE_URL")
@@ -385,6 +388,7 @@ class SimilarEndpointTests(unittest.TestCase):
         self.client = app.app.test_client()
 
     def tearDown(self):
+        app.fetch_distinct_values.cache_clear()
         if self.original_database_url is None:
             os.environ.pop("DATABASE_URL", None)
         else:

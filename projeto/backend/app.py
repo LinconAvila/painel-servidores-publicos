@@ -4,6 +4,7 @@ import re
 import sqlite3
 import time
 import unicodedata
+from functools import cache
 from urllib.parse import urlparse
 
 import psycopg2
@@ -85,6 +86,7 @@ def normalize_text(value):
     return sem_acento.strip().lower()
 
 
+@cache
 def fetch_distinct_values(coluna):
     if coluna not in ("cargo", "uf"):
         raise ValueError("coluna inválida")
